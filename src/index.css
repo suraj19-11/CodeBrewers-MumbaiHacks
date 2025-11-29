@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 20% 12%;
+
+    --primary: 195 75% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 15% 96%;
+    --secondary-foreground: 200 20% 12%;
+
+    --muted: 200 15% 96%;
+    --muted-foreground: 200 12% 45%;
+
+    --accent: 18 85% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 15% 90%;
+    --input: 200 15% 90%;
+    --ring: 195 75% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --trust-blue: 195 75% 28%;
+    --trust-blue-light: 195 65% 45%;
+    --trust-blue-lighter: 195 55% 92%;
+    --warm-coral: 18 85% 58%;
+    --warm-coral-light: 18 75% 68%;
+    --neutral-50: 200 15% 98%;
+    --neutral-100: 200 15% 96%;
+    --neutral-200: 200 15% 90%;
+    --neutral-700: 200 15% 30%;
+    --neutral-900: 200 20% 12%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(195 75% 28%) 0%, hsl(195 65% 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(195 55% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(18 85% 58%) 0%, hsl(18 75% 68%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-accent: 0 4px 16px rgba(241, 90, 41, 0.15);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 200 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 200 20% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 200 20% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 195 70% 50%;
+    --primary-foreground: 200 20% 8%;
+
+    --secondary: 200 20% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 200 20% 15%;
+    --muted-foreground: 200 10% 65%;
+
+    --accent: 18 85% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 195 70% 50%;
+
+    --neutral-50: 200 20% 15%;
+    --neutral-100: 200 20% 18%;
+    --neutral-200: 200 20% 25%;
+    --neutral-700: 200 10% 70%;
+    --neutral-900: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .shadow-smooth {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-accent {
+    box-shadow: var(--shadow-accent);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+    opacity: 0;
+  }
+}
